@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[DORAMA CLIPS] - Assista Doramas Agora</title>
+    <!-- Fonte Moderna (Inter) para um look Premium -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Reset e Configurações Básicas */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000000;
+            /* Fundo Preto Puro - Estilo Cinema/Streaming */
+            color: #FFFFFF;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Container Principal Focado */
+        .container {
+            width: 100%;
+            max-width: 800px;
+            padding: 60px 20px 40px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        /* Bloco 1: A Redline */
+        .headline {
+            font-size: 2.6rem;
+            font-weight: 900;
+            line-height: 1.2;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+        }
+
+        .text-red {
+            color: #E50914;
+            /* Vermelho Estilo Netflix */
+        }
+
+        /* Bloco 2: Mídia (Imagem + VSL Vertical) */
+        .media-wrapper {
+            display: flex;
+            flex-direction: row;
+            gap: 20px;
+            width: 100%;
+            max-width: 900px;
+            justify-content: center;
+            align-items: stretch;
+        }
+
+        /* Wrapper para o Efeito de Borda Animada */
+        .image-border-wrapper {
+            position: relative;
+            width: 50%;
+            border-radius: 8px;
+            overflow: hidden;
+            padding: 3px;
+            /* Espessura da faísca */
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            box-shadow: 0 0 35px rgba(255, 215, 0, 0.15);
+            /* Sombra dourada sutil */
+            background-color: #111;
+            /* Fundo base da borda */
+        }
+
+        /* O gradiente cônico que cria a faísca principal e os rastros brilhantes */
+        .image-border-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: -100%;
+            width: 300%;
+            height: 300%;
+            background-image:
+                /* Pequenas faíscas soltas no rastro */
+                conic-gradient(transparent 50%,
+                    #FFD700 50.1%, transparent 50.4%,
+                    transparent 57%,
+                    #FFFFFF 57.1%, transparent 57.3%,
+                    transparent 65%,
+                    #FFD700 65.2%, transparent 65.6%,
+                    transparent 72%,
+                    #FFFFFF 72.1%, transparent 72.4%,
+                    transparent 80%),
+                /* Faixa Dourada Longa e Principal */
+                conic-gradient(transparent 65%, transparent 82%, #FFD700 100%);
+            animation: rotateSpark 3s linear infinite;
+            transform-origin: center;
+            z-index: 0;
+            filter: drop-shadow(0 0 4px #FFD700);
+            /* Glow extra na faísca */
+        }
+
+        @keyframes rotateSpark {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .side-image {
+            width: 100%;
+            height: 100%;
+            border-radius: 6px;
+            /* Levemente menor que o wrapper */
+            object-fit: cover;
+            z-index: 1;
+            /* Fica acima da animação */
+            position: relative;
+        }
+
+        .video-container {
+            width: 50%;
+            position: relative;
+            aspect-ratio: 9 / 16;
+            border: 2px solid #E50914;
+            box-shadow: 0 0 35px rgba(229, 9, 20, 0.35);
+            border-radius: 6px;
+            overflow: hidden;
+            background-color: #111111;
+        }
+
+        .video-container iframe,
+        .video-container video,
+        .video-container img.placeholder-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            object-fit: contain;
+        }
+
+        @media (max-width: 768px) {
+            .media-wrapper {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .image-border-wrapper,
+            .video-container {
+                width: 100%;
+                max-width: 400px;
+            }
+        }
+
+        /* Bloco 3: O Botão de Ação (CTA) */
+        .cta-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .btn-cta {
+            background-color: #E50914;
+            color: #FFFFFF;
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            text-decoration: none;
+            padding: 20px 40px;
+            border-radius: 4px;
+            /* Bordas levemente arredondadas */
+            width: 100%;
+            max-width: 600px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 8px 20px rgba(229, 9, 20, 0.3);
+        }
+
+        .btn-cta:hover {
+            background-color: #F40612;
+            /* Vermelho mais claro no hover */
+            transform: scale(1.03);
+            box-shadow: 0 12px 30px rgba(229, 9, 20, 0.5);
+        }
+
+        /* Ícone Play dentro do botão */
+        .btn-cta svg {
+            width: 24px;
+            height: 24px;
+            fill: #FFFFFF;
+        }
+
+        .microcopy {
+            font-size: 0.95rem;
+            color: #B3B3B3;
+            /* Cinza Claro para apoio */
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Bloco 4: O "Sem Enrolação" */
+        .benefits-list {
+            list-style: none;
+            text-align: left;
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-top: 10px;
+        }
+
+        .benefits-list li {
+            font-size: 1.15rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            color: #E5E5E5;
+            line-height: 1.4;
+        }
+
+        /* Ícone Check vermelho nos bullets */
+        .benefits-list li svg {
+            flex-shrink: 0;
+            width: 26px;
+            height: 26px;
+            fill: none;
+            stroke: #E50914;
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            margin-top: 2px;
+        }
+
+        /* Bloco 5: Rodapé Legal */
+        footer {
+            margin-top: auto;
+            width: 100%;
+            padding: 30px 20px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #404040;
+        }
+
+        footer a {
+            color: #666666;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        footer a:hover {
+            color: #999999;
+        }
+
+        /* Responsividade para Celulares */
+        @media (max-width: 600px) {
+            .container {
+                padding: 40px 15px 30px;
+                gap: 30px;
+            }
+
+            .headline {
+                font-size: 1.8rem;
+            }
+
+            .btn-cta {
+                font-size: 1.2rem;
+                padding: 16px 20px;
+            }
+
+            .benefits-list li {
+                font-size: 1.05rem;
+            }
+        }
+
+        /* Partículas de Clip */
+        #particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            bottom: -50px;
+            opacity: 0;
+            color: #E50914;
+            /* Vermelho Netflix */
+            /* Animação dupla: subir e oscilar para os lados */
+            animation: floatUp linear infinite, oscillate 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.25;
+                /* Efeito mais visível */
+            }
+
+            90% {
+                opacity: 0.25;
+            }
+
+            100% {
+                transform: translateY(-110vh);
+                opacity: 0;
+            }
+        }
+
+        @keyframes oscillate {
+            0% {
+                margin-left: -25px;
+            }
+
+            100% {
+                margin-left: 25px;
+            }
+        }
+    </style>
+
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1503797290700926');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1503797290700926&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+</head>
+
+<body>
+
+    <!-- Container de Partículas -->
+    <div id="particles-container"></div>
+
+    <main class="container">
+        <!-- BLOCO 1: A REDLINE -->
+        <h1 class="headline">
+            ADQUIRA SEU DORAMACLIP AGORA <span class="text-red">[ACESSO IMEDIATO]</span>
+        </h1>
+
+        <!-- BLOCO 2: IMAGEM + VSL VERTICAL -->
+        <div class="media-wrapper">
+            <!-- Imagem Anexada com Efeito de Faísca Dourada -->
+            <div class="image-border-wrapper">
+                <img src="imagem-dorama.jpg.png" alt="A Empregada Que Conquistou O CEO" class="side-image">
+            </div>
+
+            <!-- VSL Vertical (Módulo de Vídeo) -->
+            <div class="video-container">
+                <video src="video-dorama.mp4..mov" controls></video>
+            </div>
+        </div>
+
+        <!-- BLOCO 3: O BOTÃO DE AÇÃO (CTA) -->
+        <div class="cta-wrapper">
+            <a href="https://pay.cakto.com.br/egk5er6_928763" class="btn-cta">
+                <!-- Ícone de Play Netflix-style -->
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z" />
+                </svg>
+                QUERO COMEÇAR A ASSISTIR AGORA
+                R$ 9,90
+            </a>
+            <p class="microcopy">
+                Acesso imediato • Receba via email
+            </p>
+        </div>
+
+        <!-- BLOCO 4: O "SEM ENROLAÇÃO" -->
+        <ul class="benefits-list">
+            <li>
+                <!-- Ícone Check Vermelho -->
+                <svg viewBox="0 0 24 24">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>Catálogo atualizado com os lançamentos mais aguardados da Coreia, é só aqui na doramaclips
+            </li>
+            <li>
+                <svg viewBox="0 0 24 24">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>Qualidade Ultra HD com <strong>legendas perfeitas e dublagem em português</strong>.</span>
+            </li>
+            <li>
+                <svg viewBox="0 0 24 24">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>Assista no <strong>celular, tablet, PC ou Smart TV</strong>, sem anúncios chatos interrompendo sua
+                    maratona.</span>
+            </li>
+            <li>
+                <svg viewBox="0 0 24 24">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span> VIA EMAIL. acesso imediato <strong>[ACESSO VITALICIO]</strong>.</span>
+            </li>
+        </ul>
+    </main>
+
+    <!-- BLOCO 5: RODAPÉ LEGAL -->
+    <footer>
+        <p style="margin-top: 10px; font-size: 0.75rem; opacity: 0.7;">
+            Este site não é afiliado ou endossado por nenhuma plataforma oficial de streaming, como Netflix, Viki ou
+            Kocowa.<br>
+            Copyright © 2024 A Empregada Que Conquistou Um CEO. Todos os direitos reservados.
+        </p>
+    </footer>
+
+    <!-- Script de Partículas -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const container = document.getElementById("particles-container");
+            // Ícones de Coração e Brilho (Estrela)
+            const heartSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>`;
+            const sparkleSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>`;
+            const svgs = [heartSvg, sparkleSvg];
+
+            function createParticle() {
+                const particle = document.createElement("div");
+                particle.classList.add("particle");
+                // Alterna entre coração e brilho
+                particle.innerHTML = svgs[Math.floor(Math.random() * svgs.length)];
+
+                // Configurações aleatórias para tamanho, posição e velocidade
+                const size = Math.random() * 25 + 15; // 15px a 40px
+                const left = Math.random() * 100; // 0% a 100% da tela
+                const duration = Math.random() * 15 + 10; // 10s a 25s de duração da animação
+                const delay = Math.random() * 5;
+
+                particle.style.left = left + "vw";
+                particle.style.width = size + "px";
+                particle.style.height = size + "px";
+                particle.style.animationDuration = duration + "s";
+                particle.style.animationDelay = delay + "s";
+
+                container.appendChild(particle);
+
+                // Limpa do DOM quando a animação terminar
+                setTimeout(() => {
+                    particle.remove();
+                }, (duration + delay) * 1000);
+            }
+
+            // Inicia a criação das partículas iniciais
+            for (let i = 0; i < 12; i++) {
+                setTimeout(createParticle, Math.random() * 5000);
+            }
+            // Continua gerando infinitamente
+            setInterval(createParticle, 1500);
+        });
+    </script>
+</body>
+
+</html>
